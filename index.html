@@ -261,7 +261,7 @@ body.quickmode .tile:not(.miss) .minus { display: block; }
   const COLOR_DE = Object.fromEntries(COLORS.map(c => [c[0], c[1]]));
   const COLOR_VAR = Object.fromEntries(COLORS.map(c => [c[0], c[2]]));
   const TYPE_DE = { "パートナー": "Partner", "キャラ": "Charakter", "イベント": "Ereignis", "事件": "Fall" };
-  const RARITY_DE = { C: "Common", CP: "Common Parallel", CP2: "Common Parallel 2", R: "Rare", RP: "Rare Parallel", SR: "Super Rare", SRP: "Super Rare Parallel", SRCP: "Super Rare Comic Parallel", MR: "Master Rare", MRP: "Master Rare Parallel", MRCP: "Master Rare Comic Parallel", SEC: "Secret", D: "Startdeck", PR: "Promo" };
+  const RARITY_DE = { C: "Common", CP: "Common Parallel", CP2: "Common Parallel, Sonderveredelung", R: "Rare", RP: "Rare Parallel", SR: "Super Rare", SRP: "Super Rare Parallel", SRCP: "Super Rare Comic Parallel", MR: "Mystery Rare", MRP: "Mystery Rare Parallel", MRCP: "Mystery Rare Comic Parallel", SEC: "Secret", D: "Startdeck", PR: "Promo" };
   const TRAIT_DE = {
     "高校生": "Oberschüler", "警察": "Polizei", "探偵": "Detektiv", "黒ずくめの組織": "Schwarze Organisation", "警視庁": "Polizeipräsidium",
     "少年探偵団": "Detective Boys", "赤井家": "Familie Akai", "FBI": "FBI", "毛利探偵事務所": "Detektei Mori", "怪盗": "Meisterdieb",
@@ -308,6 +308,9 @@ body.quickmode .tile:not(.miss) .minus { display: block; }
     ["【Fall lösen】", "事件解決", "Damit gewinnst du, wenn du genug Beweise hast."],
     ["【Bund: Name】", "絆", "Eine Fähigkeit, die mit dem genannten Charakter zusammenhängt."],
     ["anlegen", "セット", "Eine Karte wird an einen Charakter angelegt (meist verdeckt)."],
+    ["MR (Mystery Rare)", "MR能力", "Eine MR spielst du wie einen normalen Charakter, mit 2 Sonderregeln: Verlässt sie im Zug des Gegners den Tatort, kommt sie in deinen Partner-Bereich (in deinem eigenen Zug nicht). Tritt bei dir eine neue MR auf, wird die MR, die schon an deinem Tatort oder im Partner-Bereich ist, abgelegt. Im Partner-Bereich macht sie keine Deduktion und keine Aktion, aber Fähigkeiten mit „wirkt auch im Partner-Bereich“ gelten weiter."],
+    ["Seltenheit", "レアリティ", "Steht unten links auf der Karte: C Common, R Rare, SR Super Rare, MR Mystery Rare, SEC Secret. Ein P am Ende (CP, RP, SRP, MRP) heißt Parallel-Version, CP am Ende von SR/MR heißt Comic Parallel mit Originalzeichnung von Gosho Aoyama. D = aus einem Startdeck, PR = Promokarte."],
+    ["Gleiche Karte", "ID", "Karten mit derselben ID gelten als dieselbe Karte, auch mit anderem Bild. Davon dürfen höchstens 3 ins Deck."],
   ];
 
   const $ = (s, el = document) => el.querySelector(s);
