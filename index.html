@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<script>window.ALBUM_STATIC = true;</script>
+<title>Unser Conan-Kartenalbum</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: Fallakte – Karteireiter für die Sets, darunter ein Album-Raster; Karte antippen öffnet die Akte mit deutschem Text. */
+:root {
+  --paper: #eef1f7;
+  --surface: #ffffff;
+  --ink: #15213b;
+  --muted: #5a6680;
+  --line: #d6dce8;
+  --navy: #1d3768;
+  --accent: #c7302a;          /* Fliege */
+  --accent-ink: #ffffff;
+  --moon: #f0c95a;            /* Mondlicht: Markierung "habe ich" */
+  --moon-ink: #3a2a00;
+  --kw-bg: #e3e9f6;
+  --kw-ink: #1d3768;
+  --ref-bg: #f7ecd3;
+  --ref-ink: #5b3f00;
+  --shadow: 0 1px 2px rgb(21 33 59 / .08), 0 6px 18px rgb(21 33 59 / .10);
+  --g-blue: #2b67d6; --g-green: #1f9a55; --g-white: #f4f6fa; --g-red: #d8352f; --g-yellow: #e6ad0b; --g-black: #26272c;
+  --g-edge: #b9c1d3;
+  --f-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --f-ja: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #0d1322; --surface: #161f34; --ink: #e7ebf4; --muted: #98a3bd; --line: #29344f; --navy: #8fb0f0;
+  --accent: #ff5d50; --accent-ink: #1a0503; --moon: #f0c95a; --moon-ink: #2e2100;
+  --kw-bg: #22325a; --kw-ink: #cfdcff; --ref-bg: #3b3018; --ref-ink: #f5dfa8;
+  --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 8px 22px rgb(0 0 0 / .35);
+  --g-white: #eef1f6; --g-black: #0b0c0f; --g-edge: #5b6680;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #0d1322; --surface: #161f34; --ink: #e7ebf4; --muted: #98a3bd; --line: #29344f; --navy: #8fb0f0;
+  --accent: #ff5d50; --accent-ink: #1a0503; --moon: #f0c95a; --moon-ink: #2e2100;
+  --kw-bg: #22325a; --kw-ink: #cfdcff; --ref-bg: #3b3018; --ref-ink: #f5dfa8;
+  --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 8px 22px rgb(0 0 0 / .35);
+  --g-white: #eef1f6; --g-black: #0b0c0f; --g-edge: #5b6680;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5; margin: 0; }
+img { max-width: 100%; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.ja { font-family: var(--f-ja); }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+/* Kopf */
+header.top { padding-block: 22px 10px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 24px; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand svg { flex: none; }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.2rem); line-height: 1.05; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.sub { color: var(--muted); margin: 2px 0 0; font-size: .92rem; }
+.stats { display: flex; gap: 18px; flex-wrap: wrap; }
+.stat b { display: block; font-family: var(--f-display); font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.helpbtn { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-weight: 700; }
+.helpbtn:hover { border-color: var(--navy); }
+.topctl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.seg.lang { background: var(--surface); border-radius: 999px; }
+.seg.lang button { padding: 6px 12px; }
+.seg.lang button[lang="ja"] { font-family: var(--f-ja); }
+.stat.stand span { text-transform: none; letter-spacing: 0; font-size: .8rem; }
+
+/* Karteireiter */
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 2px 0; scrollbar-width: thin; }
+.tab { flex: none; min-width: 150px; text-align: left; border: 1px solid var(--line); border-bottom: none; background: color-mix(in srgb, var(--surface) 70%, var(--paper)); border-radius: 12px 12px 0 0; padding: 9px 12px 10px; cursor: pointer; display: grid; gap: 3px; }
+.tab .code { font-family: var(--f-mono); font-size: .74rem; color: var(--muted); letter-spacing: .04em; }
+.tab .nm { font-weight: 700; font-size: .9rem; line-height: 1.2; }
+.tab .bar { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.tab .bar i { display: block; height: 100%; width: 0; background: var(--moon); }
+.tab .ct { font-size: .74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tab[aria-selected="true"] { background: var(--surface); border-color: var(--navy); box-shadow: inset 0 3px 0 var(--accent); }
+
+/* Filterleiste */
+.tools { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: 0 12px 12px 12px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; box-shadow: var(--shadow); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.search { flex: 1 1 200px; min-width: 0; display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; background: var(--paper); }
+.search input { border: 0; background: transparent; outline: none; width: 100%; min-width: 0; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: 6px 11px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--navy); color: var(--surface); font-weight: 700; }
+.colors { display: inline-flex; gap: 5px; }
+.cdot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--g-edge); cursor: pointer; padding: 0; position: relative; }
+.cdot[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
+select.sel { border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; background: var(--paper); }
+.toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; font-size: .92rem; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+.quick { border: 2px dashed var(--line); border-radius: 10px; padding: 5px 10px; background: transparent; cursor: pointer; font-weight: 700; }
+.quick[aria-pressed="true"] { border-style: solid; border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+
+.status { margin: 12px 0 0; padding: 9px 12px; border-radius: 10px; background: var(--ref-bg); color: var(--ref-ink); font-size: .92rem; }
+.status:empty { display: none; }
+.hint { color: var(--muted); font-size: .88rem; margin: 10px 2px 0; }
+
+/* Album */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px; padding-block: 18px 60px; }
+@media (max-width: 560px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; } }
+.tile { position: relative; display: grid; gap: 6px; min-width: 0; }
+.tile .pic { position: relative; display: block; width: 100%; max-width: 100%; aspect-ratio: 716 / 1000; border-radius: 7px; overflow: hidden; background: var(--line); border: 0; padding: 0; cursor: pointer; box-shadow: var(--shadow); transition: transform .15s ease; }
+.tile .pic:hover { transform: translateY(-2px); }
+.tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile.miss img { filter: grayscale(1) contrast(.85); opacity: .38; }
+.tile.miss .pic { box-shadow: none; outline: 1.5px dashed var(--g-edge); outline-offset: -1.5px; }
+.tile .ph { position: absolute; inset: 0; display: none; place-items: center; text-align: center; padding: 8px; font-size: .8rem; color: var(--muted); }
+.tile .pic.noimg .ph { display: grid; }
+.tile .pic.noimg img { display: none; }
+.badge { position: absolute; top: 6px; right: 6px; background: var(--moon); color: var(--moon-ink); font-family: var(--f-mono); font-size: .8rem; font-weight: 500; padding: 1px 7px; border-radius: 999px; box-shadow: 0 1px 3px rgb(0 0 0 / .3); }
+.tile.miss .badge { display: none; }
+.minus { position: absolute; top: 6px; left: 6px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: var(--surface); color: var(--ink); font-weight: 800; box-shadow: 0 1px 3px rgb(0 0 0 / .35); cursor: pointer; display: none; }
+body.quickmode .tile:not(.miss) .minus { display: block; }
+.cap { min-width: 0; }
+.cap .nm { font-weight: 700; font-size: .86rem; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.cap .jn { font-family: var(--f-ja); font-size: .72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cap .nm[lang="ja"] { font-family: var(--f-ja); }
+.cap .meta { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.cap .meta i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; border: 1px solid var(--g-edge); flex: none; }
+.empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; }
+
+/* Akte (Detail) */
+.ov { position: fixed; inset: 0; z-index: 20; background: rgb(8 12 24 / .62); display: grid; place-items: center; padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+.sheet { background: var(--surface); color: var(--ink); width: min(980px, 100%); max-height: 100%; overflow: auto; border-radius: 16px; box-shadow: 0 20px 60px rgb(0 0 0 / .4); position: relative; }
+.sheet-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.sheet-bar .crumb { font-family: var(--f-mono); font-size: .8rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.iconbtn { border: 1px solid var(--line); background: var(--paper); border-radius: 10px; min-width: 38px; height: 38px; cursor: pointer; font-size: 1.1rem; font-weight: 700; }
+.iconbtn:disabled { opacity: .35; cursor: default; }
+.sheet-body { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 24px; padding: 20px; }
+@media (max-width: 720px) { .sheet-body { grid-template-columns: minmax(0, 1fr); padding: 14px; gap: 16px; } .sheet-body .cardimg { max-width: 300px; margin: 0 auto; } }
+.cardimg { width: 100%; max-width: 100%; aspect-ratio: 716 / 1000; border-radius: 12px; overflow: hidden; background: var(--line); box-shadow: var(--shadow); }
+.cardimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.info { min-width: 0; display: grid; gap: 14px; align-content: start; }
+.info h2 { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); line-height: 1.1; margin: 0; text-wrap: balance; }
+.info .janame { color: var(--muted); font-size: 1rem; margin-top: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: .84rem; background: var(--paper); }
+.chip i { width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--g-edge); }
+.chip.trait { background: transparent; }
+.values { display: flex; gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; width: fit-content; max-width: 100%; }
+.values div { padding: 6px 14px; border-right: 1px solid var(--line); text-align: center; }
+.values div:last-child { border-right: 0; }
+.values small { display: block; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.values b { font-family: var(--f-mono); font-size: 1.05rem; font-weight: 500; }
+.own { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; background: var(--paper); }
+.own .lbl { font-weight: 700; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.stepper button { width: 42px; height: 38px; border: 0; background: transparent; font-size: 1.25rem; font-weight: 800; cursor: pointer; }
+.stepper button:hover { background: var(--kw-bg); }
+.stepper output { min-width: 40px; text-align: center; font-family: var(--f-mono); font-size: 1.1rem; }
+.own .have { font-family: var(--f-mono); }
+.txt { display: grid; gap: 10px; }
+.block { border-left: 3px solid var(--navy); padding: 2px 0 2px 12px; }
+.block h3 { margin: 0 0 4px; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.block p { margin: 0 0 6px; max-width: 68ch; }
+.block p:last-child { margin-bottom: 0; }
+.block p.opt { padding-left: 14px; position: relative; }
+.block p.opt::before { content: "•"; position: absolute; left: 2px; color: var(--accent); font-weight: 800; }
+.block.ja-block { border-left-color: var(--g-edge); }
+.block.ja-block p { font-family: var(--f-ja); font-size: .95rem; }
+.kw { display: inline-block; background: var(--kw-bg); color: var(--kw-ink); font-weight: 700; font-size: .86em; border-radius: 6px; padding: 0 6px; margin: 1px 2px 1px 0; line-height: 1.55; }
+.ref { background: var(--ref-bg); color: var(--ref-ink); border-radius: 5px; padding: 0 4px; }
+.quote { font-style: italic; }
+.info h2[lang="ja"] { font-family: var(--f-ja); font-weight: 700; }
+.pending { color: var(--muted); font-style: italic; }
+.foot { color: var(--muted); font-size: .8rem; }
+
+/* Begriffe */
+.gloss { padding: 20px; display: grid; gap: 18px; }
+.gloss h2 { font-family: var(--f-display); font-weight: 800; margin: 0; font-size: 1.6rem; }
+.gloss p.lead { margin: 0; color: var(--muted); max-width: 70ch; }
+.gl { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.gl div { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--paper); min-width: 0; }
+.gl b { display: block; font-size: 1rem; }
+.gl .j { font-family: var(--f-ja); color: var(--muted); font-size: .85rem; }
+.gl p { margin: 4px 0 0; font-size: .9rem; }
+
+.toast { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--surface); padding: 9px 16px; border-radius: 10px; z-index: 30; font-size: .92rem; max-width: calc(100% - 32px); }
+
+@media (prefers-reduced-motion: reduce) { .tile .pic { transition: none; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+        <circle cx="23" cy="23" r="22" fill="var(--navy)"/>
+        <path d="M27 9a14 14 0 1 0 10 23A11.5 11.5 0 0 1 27 9z" fill="var(--moon)"/>
+        <path d="M13 31l5-2.6 5 2.6-5 2.6z" fill="var(--accent)"/>
+      </svg>
+      <div>
+        <h1>Unser Conan-Kartenalbum</h1>
+        <p class="sub">名探偵コナン TCG · alle Karten mit deutschem Text</p>
+      </div>
+    </div>
+    <div class="stats" id="stats" aria-live="polite"></div>
+    <div class="topctl">
+      <div class="seg lang" id="langSeg" role="group" aria-label="Sprache der Kartentexte">
+        <button type="button" data-l="both">Beides</button>
+        <button type="button" data-l="de">Deutsch</button>
+        <button type="button" data-l="ja" lang="ja">日本語</button>
+      </div>
+      <button class="helpbtn" id="helpBtn" type="button">Begriffe erklärt</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Sets"></nav>
+
+  <div class="tools" id="tools">
+    <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Name oder Nummer suchen" autocomplete="off"></label>
+    <div class="seg" id="ownSeg" role="group" aria-label="Anzeigen">
+      <button type="button" data-v="all" aria-pressed="true">Alle</button>
+      <button type="button" data-v="have" aria-pressed="false">Habe ich</button>
+      <button type="button" data-v="miss" aria-pressed="false">Fehlt</button>
+    </div>
+    <div class="colors" id="colors" role="group" aria-label="Farbe"></div>
+    <select class="sel" id="typeSel" aria-label="Kartentyp">
+      <option value="">Alle Typen</option>
+      <option value="パートナー">Partner</option>
+      <option value="キャラ">Charakter</option>
+      <option value="イベント">Ereignis</option>
+      <option value="事件">Fall</option>
+    </select>
+    <label class="toggle"><input type="checkbox" id="varChk" checked> Varianten</label>
+    <button class="quick" id="quickBtn" type="button" aria-pressed="false" hidden>Schnell erfassen</button>
+  </div>
+  <p class="status" id="status" role="status"></p>
+  <p class="hint" id="quickHint" hidden>Schnell erfassen ist an: Jedes Antippen einer Karte zählt +1. Mit „−“ oben links ziehst du eine ab.</p>
+
+  <main class="grid" id="grid" aria-live="off"></main>
+</div>
+
+<div class="ov" id="ov" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+  "use strict";
+  const COLORS = [
+    ["青", "Blau", "--g-blue"], ["緑", "Grün", "--g-green"], ["白", "Weiß", "--g-white"],
+    ["赤", "Rot", "--g-red"], ["黄", "Gelb", "--g-yellow"], ["黒", "Schwarz", "--g-black"],
+  ];
+  const COLOR_DE = Object.fromEntries(COLORS.map(c => [c[0], c[1]]));
+  const COLOR_VAR = Object.fromEntries(COLORS.map(c => [c[0], c[2]]));
+  const TYPE_DE = { "パートナー": "Partner", "キャラ": "Charakter", "イベント": "Ereignis", "事件": "Fall" };
+  const RARITY_DE = { C: "Common", CP: "Common Parallel", CP2: "Common Parallel 2", R: "Rare", RP: "Rare Parallel", SR: "Super Rare", SRP: "Super Rare Parallel", SRCP: "Super Rare Comic Parallel", MR: "Master Rare", MRP: "Master Rare Parallel", MRCP: "Master Rare Comic Parallel", SEC: "Secret", D: "Startdeck", PR: "Promo" };
+  const TRAIT_DE = {
+    "高校生": "Oberschüler", "警察": "Polizei", "探偵": "Detektiv", "黒ずくめの組織": "Schwarze Organisation", "警視庁": "Polizeipräsidium",
+    "少年探偵団": "Detective Boys", "赤井家": "Familie Akai", "FBI": "FBI", "毛利探偵事務所": "Detektei Mori", "怪盗": "Meisterdieb",
+    "科学者": "Wissenschaftler", "空手家": "Karateka", "鈴木財閥": "Suzuki-Konzern", "喫茶ポアロ": "Café Poirot", "公安": "Sicherheitspolizei",
+    "長野県警": "Polizei Nagano", "マジシャン": "Zauberer", "ガジェット": "Gadget", "執事": "Butler", "小説家": "Schriftsteller",
+    "大学院生": "Doktorand", "女優": "Schauspielerin", "サッカー選手": "Fußballspieler", "犯人": "Täter", "神奈川県警": "Polizei Kanagawa",
+    "大阪府警": "Polizei Osaka", "棋士": "Shogi-Spieler", "発明家": "Erfinder", "医師": "Arzt", "弁護士": "Anwalt", "教師": "Lehrer",
+    "京都府警": "Polizei Kyoto", "CIA": "CIA", "群馬県警": "Polizei Gunma", "寿司職人": "Sushi-Koch", "怪物": "Monster", "アイドル": "Idol",
+    "ヒーロー": "Held", "犬": "Hund", "女流棋士": "Shogi-Spielerin", "ビッグジュエル": "Big Jewel", "探偵VS怪盗": "Detektiv vs. Meisterdieb",
+    "秘書": "Sekretär", "食品会社社員": "Angestellter einer Lebensmittelfirma", "大学教授": "Professor", "政治家": "Politiker", "怪人": "Phantom",
+    "静岡県警": "Polizei Shizuoka", "泥参会": "Dorosankai", "大学生": "Student", "俳優": "Schauspieler", "消防士": "Feuerwehrmann",
+    "会社員": "Angestellter", "NY市警": "NYPD", "英語講師": "Englischlehrer", "間宮家当主": "Oberhaupt der Familie Mamiya", "巫女": "Schreinmädchen",
+    "命様": "Mikoto-sama", "医療関係者": "Medizinisches Personal", "医大生": "Medizinstudent", "絵描き": "Maler", "ボディガード": "Bodyguard",
+    "プロデューサー": "Produzent",
+  };
+  const GLOSSARY = [
+    ["Tatort", "現場", "Deine Spielfläche. Hier stehen deine Charaktere."],
+    ["Hand / Handkarte", "手札", "Die Karten, die du auf der Hand hältst."],
+    ["Ablage / ablegen", "リムーブエリア / リムーブ", "„Ablegen“ heißt: Die Karte kommt in die Ablage. Aus der Ablage kann man Karten manchmal zurückholen."],
+    ["Beweis", "証拠", "Beweise brauchst du, um den Fall zu lösen. Sie liegen offen oder verdeckt."],
+    ["Fall / Fall-Level", "事件 / 事件レベル", "Die Fallkarte. Das Fall-Level sagt, wie viele Beweise du zum Lösen brauchst."],
+    ["Ermittlung → Auflösung", "事件編 → 解決編", "Jeder Fall beginnt in der Ermittlung und kommt später in die Auflösung – wie bei einer Conan-Folge. 【Ermittlung】 oder 【Auflösung】 vor einer Fähigkeit heißt: Sie wirkt nur in diesem Teil."],
+    ["FILE-Bereich", "FILEエリア", "Ein Stapel neben dem Fall. 【FILE5】 vor einer Fähigkeit bedeutet, dass dort mindestens 5 Karten liegen müssen."],
+    ["Partner / Partner-Bereich", "パートナー / パートナーエリア", "Deine Partnerkarte liegt im Partner-Bereich."],
+    ["Partner Blau, Fall Blau & Weiß …", "パートナー青 / 事件青＆白", "Die Fähigkeit wirkt nur, wenn dein Partner bzw. deine Fallkarte diese Farbe hat."],
+    ["aktiv", "アクティブ", "Die Karte steht aufrecht und ist bereit."],
+    ["schlafen / 【Schlafen】", "スリープ", "Die Karte wird quer gedreht. 【Schlafen】 vor einem Doppelpunkt heißt: Lege diese Karte schlafen, um die Fähigkeit zu nutzen."],
+    ["betäubt", "スタン", "Noch stärker als schlafend. Soll eine betäubte Karte aktiviert werden, wird sie stattdessen nur schlafen gelegt."],
+    ["auftreten", "登場", "Ein Charakter kommt an den Tatort. 【Beim Auftritt】 wirkt genau in diesem Moment."],
+    ["Zustand „Vorstellung“", "名乗り状態", "Ein Charakter, der gerade erst aufgetreten ist, darf normalerweise noch keine Aktion machen."],
+    ["Sturmangriff", "突撃", "Der Charakter darf auch im Zustand „Vorstellung“ eine Aktion machen. Mit [Charakter] oder [Fall] nur gegen Charaktere bzw. nur gegen den Fall."],
+    ["Aktion / Kontakt", "アクション / コンタクト", "Ein Charakter macht eine Aktion. Treffen zwei Charaktere aufeinander, nennt man das Kontakt."],
+    ["Deduktion", "推理", "Eine Schlussfolgerung im Spiel. 〚Falsche Fährte〛 kann dagegen helfen."],
+    ["Level · AP · LP", "レベル · AP · LP", "Die Werte auf der Karte. AP zählen im Kontakt."],
+    ["【Ansage】", "宣言", "Eine Fähigkeit, die du selbst ansagst. Was vor dem Doppelpunkt steht, musst du dafür tun."],
+    ["【1× pro Zug】", "ターン1", "Diese Fähigkeit geht nur einmal in jedem Zug."],
+    ["【In deinem Zug】 / 【Im Zug des Gegners】", "自分ターン中 / 相手ターン中", "Wirkt nur im eigenen bzw. nur im gegnerischen Zug."],
+    ["【Cut-in】", "カットイン", "Während eines Kontakts legst du diese Karte von der Hand ab, um zu helfen, meistens mit mehr AP."],
+    ["【Geistesblitz】", "ヒラメキ", "Wirkt, wenn die Karte aus deinen Beweisen abgelegt wird."],
+    ["【Verkleidung】 / 【Bei Verkleidung】", "変装 / 変装時", "Die Karte tauscht von der Hand mit einem Charakter im Kontakt."],
+    ["【Sturmwind】", "疾風", "Wirkt, wenn dieser Charakter in diesem Zug als Erster an deinem Tatort auftritt."],
+    ["【Beim Ablegen vom Tatort】", "現場リムーブ時", "Wirkt, wenn dieser Charakter vom Tatort in die Ablage kommt."],
+    ["【Assist】", "アシスト", "Eine Fähigkeit von Partnerkarten."],
+    ["【Fall lösen】", "事件解決", "Damit gewinnst du, wenn du genug Beweise hast."],
+    ["【Bund: Name】", "絆", "Eine Fähigkeit, die mit dem genannten Charakter zusammenhängt."],
+    ["anlegen", "セット", "Eine Karte wird an einen Charakter angelegt (meist verdeckt)."],
+  ];
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("album:" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem("album:" + k, JSON.stringify(v)); } catch {} },
+  };
+
+  const S = {
+    cards: [], byNum: new Map(), sets: [], groups: new Map(),
+    owned: new Map(),             // Kartennummer -> Anzahl
+    set: store.get("set", "CT-P11"), own: "all", color: "", type: "", q: "", variants: store.get("variants", true),
+    quick: false, canWrite: null, db: null, dbState: "loading",
+    list: [], tiles: new Map(), current: null,
+    lang: ["both", "de", "ja"].includes(store.get("lang", "both")) ? store.get("lang", "both") : "both",
+    isStatic: !!window.ALBUM_STATIC, snapshotDate: null,
+  };
+
+  // ---------- Daten ----------
+  // Sprache der Karteninhalte: "both" (Deutsch + Original), "de" oder "ja". Die Bedienung bleibt deutsch.
+  const nameOf = c => S.lang === "ja" ? (c.ja.name || c.de.name || c.n) : (c.de.name || c.ja.name || c.n);
+  const altName = c => S.lang === "both" && c.de.name && c.ja.name && c.ja.name !== c.de.name ? c.ja.name : "";
+  const nameLang = c => S.lang === "ja" && c.ja.name ? ' lang="ja"' : "";
+  const traitOf = t => {
+    const de = TRAIT_DE[t] || t;
+    if (S.lang === "ja") return t;
+    if (S.lang === "de" || de === t) return de;
+    return `${de} · ${t}`;
+  };
+  const isBase = c => S.groups.get(c.s + "|" + c.g)[0] === c;
+  // Farbe kann mehrfarbig sein: "青,白" oder "青緑" (je ein Zeichen pro Farbe)
+  const colorsOf = c => [...String(c.c || "").replace(/[,、\s]/g, "")].filter(x => COLOR_VAR[x]);
+  const dotBg = c => {
+    const cs = colorsOf(c);
+    if (!cs.length) return "var(--line)";
+    if (cs.length === 1) return `var(${COLOR_VAR[cs[0]]})`;
+    const step = 100 / cs.length;
+    return `linear-gradient(90deg, ${cs.map((x, i) => `var(${COLOR_VAR[x]}) ${i * step}% ${(i + 1) * step}%`).join(", ")})`;
+  };
+  const colorName = c => colorsOf(c).map(x => COLOR_DE[x]).join(" / ") || c.c;
+
+  async function loadData() {
+    const [cards, sets] = await Promise.all([fetch("cards.json").then(r => r.json()), fetch("sets.json").then(r => r.json())]);
+    S.cards = cards; S.sets = sets;
+    for (const c of cards) {
+      S.byNum.set(c.n, c);
+      const k = c.s + "|" + c.g;
+      if (!S.groups.has(k)) S.groups.set(k, []);
+      S.groups.get(k).push(c);
+      c._search = [c.n, c.de.name, c.ja.name, ...c.tr.map(t => TRAIT_DE[t] || t)].join(" ").toLowerCase();
+    }
+    for (const g of S.groups.values()) g.sort((a, b) => a.n.length - b.n.length);
+    if (S.set !== "all" && !sets.some(s => s.id === S.set)) S.set = "all";
+  }
+
+  // ---------- Kopf, Reiter, Statistik ----------
+  function setStats(id) {
+    const cs = id === "all" ? S.cards : S.cards.filter(c => c.s === id);
+    let have = 0, copies = 0; const gHave = new Set(), gAll = new Set();
+    for (const c of cs) { const n = S.owned.get(c.n) || 0; gAll.add(c.s + "|" + c.g); if (n) { have++; copies += n; gHave.add(c.s + "|" + c.g); } }
+    return { total: cs.length, have, copies, gTotal: gAll.size, gHave: gHave.size };
+  }
+  function renderTabs() {
+    const items = [{ id: "all", ja: "", de: "Alle Sets" }, ...S.sets];
+    $("#tabs").innerHTML = items.map(s => {
+      const st = setStats(s.id); const pct = st.total ? Math.round(st.have / st.total * 100) : 0;
+      return `<button class="tab" role="tab" type="button" data-set="${esc(s.id)}" aria-selected="${S.set === s.id}">
+        <span class="code">${s.id === "all" ? `${S.sets.length} Sets` : esc(s.id)}</span>
+        <span class="nm"${S.lang === "ja" && s.ja ? ' lang="ja"' : ""}>${esc(S.lang === "ja" && s.ja ? s.ja : s.de)}</span>
+        <span class="bar"><i style="width:${pct}%"></i></span>
+        <span class="ct">${st.have} / ${st.total} Karten</span></button>`;
+    }).join("");
+  }
+  function renderStats() {
+    const st = setStats("all");
+    const showOwn = S.dbState !== "none";
+    $("#stats").innerHTML = showOwn ? `
+      <div class="stat"><b>${st.copies}</b><span>Karten im Besitz</span></div>
+      <div class="stat"><b>${st.gHave}</b><span>verschiedene</span></div>
+      <div class="stat"><b>${st.have}<small style="font-size:.9rem;color:var(--muted)"> / ${st.total}</small></b><span>mit Varianten</span></div>` :
+      `<div class="stat"><b>${S.cards.length}</b><span>Karten in ${S.sets.length} Sets</span></div>`;
+    if (S.dbState === "snapshot" && S.snapshotDate) {
+      let d = "";
+      try { d = new Date(S.snapshotDate).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" }); } catch {}
+      if (d) $("#stats").insertAdjacentHTML("beforeend", `<div class="stat stand"><span>Stand der Sammlung:<br>${esc(d)}</span></div>`);
+    }
+  }
+  function renderStatus() {
+    const msg = {
+      loading: "Euer Sammlungsstand wird geladen …",
+      slow: "Der Sammlungsstand ist gerade nicht erreichbar. Die Karten und Übersetzungen kannst du trotzdem ansehen.",
+      none: "Hier siehst du alle Karten mit deutschem Text. Euren Sammlungsstand siehst du, wenn du die Seite angemeldet bei Claude öffnest.",
+      error: "Der Sammlungsstand konnte nicht geladen werden. Lade die Seite später neu.",
+    }[S.dbState] || "";
+    $("#status").textContent = msg;
+  }
+
+  // ---------- Album ----------
+  function filtered() {
+    const q = S.q.trim().toLowerCase();
+    return S.cards.filter(c =>
+      (S.set === "all" || c.s === S.set) &&
+      (!S.color || colorsOf(c).includes(S.color)) &&
+      (!S.type || c.t === S.type) &&
+      (S.variants || isBase(c)) &&
+      (S.own === "all" || (S.own === "have") === (S.owned.get(c.n) > 0)) &&
+      (!q || c._search.includes(q)));
+  }
+  function tileHTML(c) {
+    const n = S.owned.get(c.n) || 0;
+    return `<div class="tile${n ? "" : " miss"}" data-n="${esc(c.n)}">
+      <button class="pic" type="button" aria-label="${esc(nameOf(c))} öffnen">
+        <img alt="" decoding="async">
+        <span class="ph">${esc(nameOf(c))}</span>
+        <span class="badge">×${n}</span>
+      </button>
+      <button class="minus" type="button" aria-label="Eine ${esc(nameOf(c))} abziehen">−</button>
+      <div class="cap"><div class="nm"${nameLang(c)}>${esc(nameOf(c))}</div>${altName(c) ? `<div class="jn" lang="ja">${esc(altName(c))}</div>` : ""}
+        <div class="meta"><i style="background:${dotBg(c)}"></i>${esc(c.n)} · ${esc(c.r)}</div></div></div>`;
+  }
+  // Bilder liegen gebündelt in img/<SET>-<n>.jpg; ein Bündel wird erst geladen, wenn eine seiner Karten sichtbar wird.
+  const chunkCache = new Map(), urlCache = new Map();
+  function chunkBlob(file) {
+    if (!chunkCache.has(file)) {
+      chunkCache.set(file, fetch(file).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.blob(); })
+        .catch(e => { chunkCache.delete(file); throw e; }));
+    }
+    return chunkCache.get(file);
+  }
+  // Auf GitHub Pages (window.ALBUM_STATIC) kommen die Bilder direkt vom offiziellen Kartenserver:
+  // klein (th) im Raster, groß (m) in der Kartenansicht.
+  const STORAGE = "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/";
+  async function imageURL(num, big) {
+    const c = S.byNum.get(num);
+    if (S.isStatic) {
+      const f = big ? (c && (c.m || c.th)) : (c && (c.th || c.m));
+      if (!f) throw new Error("kein Bild");
+      return STORAGE + encodeURIComponent(f);
+    }
+    if (urlCache.has(num)) return urlCache.get(num);
+    if (!c || !c.im) throw new Error("kein Bild");
+    const [file, off, len] = c.im;
+    const blob = await chunkBlob(file);
+    const url = URL.createObjectURL(blob.slice(off, off + len, "image/jpeg"));
+    urlCache.set(num, url);
+    return url;
+  }
+  function loadImg(img, num, big) {
+    if (!img) return;
+    if (S.isStatic) img.referrerPolicy = "no-referrer";
+    img.addEventListener("error", () => img.parentElement.classList.add("noimg"), { once: true });
+    imageURL(num, big).then(u => { img.src = u; }, () => img.parentElement.classList.add("noimg"));
+  }
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); loadImg(e.target.querySelector("img"), e.target.dataset.n); }
+  }, { rootMargin: "600px 0px" }) : null;
+
+  function renderGrid() {
+    S.list = filtered();
+    const g = $("#grid");
+    if (io) io.disconnect();
+    if (!S.list.length) { g.innerHTML = `<p class="empty">Keine Karten für diese Auswahl.</p>`; S.tiles.clear(); return; }
+    g.innerHTML = S.list.map(tileHTML).join("");
+    S.tiles.clear();
+    for (const el of g.children) {
+      S.tiles.set(el.dataset.n, el);
+      if (io) io.observe(el); else loadImg(el.querySelector("img"), el.dataset.n);
+    }
+  }
+  function updateTile(num) {
+    const el = S.tiles.get(num); if (!el) return;
+    const n = S.owned.get(num) || 0;
+    el.classList.toggle("miss", !n);
+    el.querySelector(".badge").textContent = "×" + n;
+  }
+  function ownedChanged(nums) {
+    if (S.own !== "all") renderGrid(); else (nums || [...S.tiles.keys()]).forEach(updateTile);
+    renderTabs(); renderStats();
+    if (S.current) renderOwnBox();
+  }
+
+  // ---------- Sammlung speichern (db) ----------
+  const pendingCount = new Map(), inflight = new Set(), timers = new Map();
+  function setCount(num, n) {
+    if (!S.db || S.canWrite === false) return;
+    n = Math.max(0, Math.min(99, n));
+    if (n) S.owned.set(num, n); else S.owned.delete(num);
+    pendingCount.set(num, n);
+    clearTimeout(timers.get(num));
+    timers.set(num, setTimeout(() => flush(num), 450));
+    ownedChanged([num]);
+  }
+  async function flush(num, retried) {
+    if (inflight.has(num) || !pendingCount.has(num)) return;
+    const n = pendingCount.get(num);
+    inflight.add(num);
+    try {
+      const ref = S.db.collection("owned").doc(num);
+      if (n > 0) await ref.set({ n, set: S.byNum.get(num)?.s || "" }); else await ref.delete();
+      if (pendingCount.get(num) === n) pendingCount.delete(num);
+    } catch (e) {
+      if (e && e.code === "invalid_argument") { S.canWrite = false; pendingCount.delete(num); applyWriteUI(); toast("Ändern ist hier nicht erlaubt. Du kannst die Sammlung nur ansehen."); }
+      else if (e && e.code === "unavailable" && !retried) { inflight.delete(num); setTimeout(() => flush(num, true), 600 + Math.random() * 800); return; }
+      else { pendingCount.delete(num); toast("Konnte nicht speichern. Bitte gleich noch einmal versuchen."); }
+    } finally { inflight.delete(num); }
+    if (pendingCount.has(num) && pendingCount.get(num) !== n) flush(num);
+  }
+  async function initDb() {
+    const cl = window.claude;
+    const db = cl && typeof cl.use === "function" ? await cl.use("db").catch(() => null) : null;
+    if (!db) { await loadSnapshot(); return; }
+    S.db = db;
+    try { const user = await cl.use("user"); S.canWrite = user ? await user.can("data.write") : null; } catch { S.canWrite = null; }
+    applyWriteUI();
+    const slow = setTimeout(() => { if (S.dbState === "loading") { S.dbState = "slow"; renderStatus(); } }, 10000);
+    db.collection("owned").onSnapshot(snap => {
+      const m = new Map();
+      for (const d of snap.docs) { const n = Number(d.data()?.n) || 0; if (n > 0 && S.byNum.has(d.id)) m.set(d.id, Math.min(99, Math.floor(n))); }
+      for (const [k, v] of pendingCount) { if (v) m.set(k, v); else m.delete(k); }
+      S.owned = m;
+      if (!snap.metadata.fromCache) { clearTimeout(slow); S.dbState = "ok"; }
+      else if (S.dbState === "loading") S.dbState = "cache";
+      renderStatus(); ownedChanged();
+    }, err => { clearTimeout(slow); S.dbState = "error"; renderStatus(); });
+  }
+  // Ohne Datenbank (z. B. auf GitHub Pages): Sammlungsstand aus owned.json lesen, nur zum Anschauen.
+  async function loadSnapshot() {
+    try {
+      const r = await fetch("owned.json", { cache: "no-cache" });
+      if (!r.ok) throw new Error(String(r.status));
+      const data = await r.json();
+      const m = new Map();
+      for (const [k, v] of Object.entries(data.cards || {})) { const n = Math.min(99, Math.floor(Number(v) || 0)); if (n > 0 && S.byNum.has(k)) m.set(k, n); }
+      S.owned = m; S.snapshotDate = data.updated || null; S.dbState = "snapshot";
+      renderStatus(); ownedChanged();
+    } catch {
+      S.dbState = "none"; renderStatus(); renderStats();
+    }
+  }
+  function applyWriteUI() {
+    const can = S.db && S.canWrite !== false;
+    $("#quickBtn").hidden = !can;
+    if (!can && S.quick) toggleQuick(false);
+    if (S.current) renderOwnBox();
+  }
+  function toggleQuick(on) {
+    S.quick = on;
+    $("#quickBtn").setAttribute("aria-pressed", String(on));
+    document.body.classList.toggle("quickmode", on);
+    $("#quickHint").hidden = !on;
+  }
+
+  // ---------- Akte ----------
+  function fmt(text) {
+    return esc(text).split("\n").map(line => {
+      const opt = line.startsWith("・");
+      let h = opt ? line.slice(1) : line;
+      h = h.replace(/【([^】]+)】/g, '<span class="kw">$1</span>').replace(/〚([^〛]+)〛/g, '<span class="ref">$1</span>');
+      return `<p${opt ? ' class="opt"' : ""}>${h}</p>`;
+    }).join("");
+  }
+  const BLOCKS = [["text", "Fähigkeiten"], ["hira", "Geistesblitz"], ["cut", "Cut-in"], ["hen", "Verkleidung"]];
+  function textBlocks(c) {
+    const out = [];
+    for (const [k, label] of BLOCKS) {
+      if (!c.ja[k]) continue;
+      const de = c.de[k];
+      const jaBlock = title => `<div class="block ja-block" lang="ja"><h3>${title}</h3>${fmt(c.ja[k])}</div>`;
+      if (S.lang === "ja") { out.push(jaBlock(label)); continue; }
+      out.push(`<div class="block"><h3>${label}</h3>${de ? fmt(de) : `<p class="pending">Übersetzung folgt – hier der Originaltext:</p>`}</div>`);
+      if (!de || S.lang === "both") out.push(jaBlock(S.lang === "both" ? `${label} · Original` : "Original"));
+    }
+    if (!out.length) out.push(`<p class="pending">Diese Karte hat keinen Fähigkeitentext.</p>`);
+    return out.join("");
+  }
+  function renderOwnBox() {
+    const box = $("#ownBox"); if (!box || !S.current) return;
+    const n = S.owned.get(S.current.n) || 0;
+    if (S.dbState === "none") { box.hidden = true; return; }
+    box.hidden = false;
+    const can = S.db && S.canWrite !== false;
+    box.innerHTML = can
+      ? `<span class="lbl">In unserer Sammlung</span>
+         <span class="stepper"><button type="button" data-step="-1" aria-label="Eine weniger">−</button><output aria-live="polite">${n}</output><button type="button" data-step="1" aria-label="Eine mehr">+</button></span>`
+      : `<span class="lbl">In unserer Sammlung:</span> <span class="have">${n}×</span>`;
+  }
+  function openCard(num) {
+    const c = S.byNum.get(num); if (!c) return closeSheet();
+    S.current = c;
+    const idx = S.list.indexOf(c);
+    const set = S.sets.find(s => s.id === c.s);
+    const vals = [["Level", c.lv], ["AP", c.ap], ["LP", c.lp]].filter(v => v[1] != null && v[1] !== "");
+    const variants = S.groups.get(c.s + "|" + c.g).filter(v => v !== c);
+    $("#sheet").innerHTML = `
+      <div class="sheet-bar">
+        <button class="iconbtn" type="button" data-nav="-1" ${idx > 0 ? "" : "disabled"} aria-label="Vorherige Karte">‹</button>
+        <span class="crumb">${esc(c.s)} · ${esc(set?.de || "")} · ${esc(c.n)}</span>
+        <span style="display:flex;gap:6px">
+          <button class="iconbtn" type="button" data-nav="1" ${idx >= 0 && idx < S.list.length - 1 ? "" : "disabled"} aria-label="Nächste Karte">›</button>
+          <button class="iconbtn" type="button" data-close aria-label="Schließen">✕</button></span>
+      </div>
+      <div class="sheet-body">
+        <div class="cardimg"><img id="detailImg" alt="Karte ${esc(nameOf(c))}"></div>
+        <div class="info">
+          <div><h2 id="dlgTitle"${nameLang(c)}>${esc(nameOf(c))}</h2>
+            ${altName(c) ? `<div class="janame ja" lang="ja">${esc(altName(c))}</div>` : ""}</div>
+          <div class="chips">
+            <span class="chip"><i style="background:${dotBg(c)}"></i>${esc(colorName(c))}</span>
+            <span class="chip">${esc(TYPE_DE[c.t] || c.t)}</span>
+            <span class="chip" title="${esc(RARITY_DE[c.r] || "")}">${esc(c.r)} · ${esc(RARITY_DE[c.r] || "")}</span>
+          </div>
+          ${vals.length ? `<div class="values">${vals.map(v => `<div><small>${v[0]}</small><b>${esc(v[1])}</b></div>`).join("")}</div>` : ""}
+          ${c.tr.length ? `<div class="chips">${c.tr.map(t => `<span class="chip trait"${S.lang === "ja" ? ' lang="ja"' : ""}>${esc(traitOf(t))}</span>`).join("")}</div>` : ""}
+          <div class="own" id="ownBox"></div>
+          <div class="txt">${textBlocks(c)}</div>
+          <p class="foot">${variants.length ? `Andere Versionen dieser Karte: ${variants.map(v => `<a href="#karte-${esc(v.n)}">${esc(v.n)}</a>`).join(", ")}<br>` : ""}${c.il ? `Illustration: <span class="ja">${esc(c.il)}</span><br>` : ""}Bild: Musterabbildung von Takara Tomy</p>
+        </div>
+      </div>`;
+    renderOwnBox();
+    loadImg($("#detailImg"), c.n, true);
+    const ov = $("#ov");
+    if (ov.hidden) { ov.hidden = false; document.documentElement.style.overflow = "hidden"; }
+    $("#sheet").scrollTop = 0;
+    $("#sheet [data-close]").focus({ preventScroll: true });
+  }
+  function openGlossary() {
+    S.current = null;
+    $("#sheet").innerHTML = `
+      <div class="sheet-bar"><span class="crumb">Begriffe</span><button class="iconbtn" type="button" data-close aria-label="Schließen">✕</button></div>
+      <div class="gloss">
+        <h2 id="dlgTitle">Begriffe erklärt</h2>
+        <p class="lead">So heißen die Spielwörter in unseren deutschen Kartentexten. Darunter steht jeweils das japanische Original, das auf der Karte gedruckt ist.</p>
+        <div class="gl">${GLOSSARY.map(g => `<div><b>${esc(g[0]).replace(/【([^】]+)】/g, '<span class="kw">$1</span>')}</b><span class="j" lang="ja">${esc(g[1])}</span><p>${esc(g[2]).replace(/【([^】]+)】/g, '<span class="kw">$1</span>').replace(/〚([^〛]+)〛/g, '<span class="ref">$1</span>')}</p></div>`).join("")}</div>
+      </div>`;
+    const ov = $("#ov");
+    if (ov.hidden) { ov.hidden = false; document.documentElement.style.overflow = "hidden"; }
+    $("#sheet").scrollTop = 0;
+    $("#sheet [data-close]").focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    const back = S.current && S.tiles.get(S.current.n);
+    S.current = null;
+    $("#ov").hidden = true; document.documentElement.style.overflow = "";
+    if (back) back.querySelector(".pic").focus({ preventScroll: true });
+  }
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h.startsWith("karte-")) openCard(h.slice(6));
+    else if (h === "begriffe") openGlossary();
+    else if (!$("#ov").hidden) closeSheet();
+  }
+  const go = h => { if (location.hash.slice(1) === h) route(); else location.hash = h; };
+  const leave = () => { if (location.hash) location.hash = ""; else closeSheet(); };
+
+  // ---------- Toast ----------
+  let toastT;
+  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3200); }
+
+  // ---------- Bedienung ----------
+  function bind() {
+    $("#colors").innerHTML = COLORS.map(c => `<button class="cdot" type="button" data-c="${c[0]}" aria-pressed="false" title="${c[1]}" aria-label="Farbe ${c[1]}" style="background:var(${c[2]})"></button>`).join("");
+    $("#varChk").checked = S.variants;
+    const syncLang = () => $("#langSeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === S.lang)));
+    syncLang();
+    $("#langSeg").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b || b.dataset.l === S.lang) return;
+      S.lang = b.dataset.l; store.set("lang", S.lang); syncLang();
+      renderTabs(); renderGrid();
+      if (S.current) openCard(S.current.n);
+    });
+    $("#tabs").addEventListener("click", e => {
+      const b = e.target.closest(".tab"); if (!b) return;
+      S.set = b.dataset.set; store.set("set", S.set); renderTabs(); renderGrid();
+    });
+    $("#ownSeg").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      S.own = b.dataset.v; $("#ownSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderGrid();
+    });
+    $("#colors").addEventListener("click", e => {
+      const b = e.target.closest(".cdot"); if (!b) return;
+      S.color = S.color === b.dataset.c ? "" : b.dataset.c;
+      $("#colors").querySelectorAll(".cdot").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.c === S.color))); renderGrid();
+    });
+    $("#typeSel").addEventListener("change", e => { S.type = e.target.value; renderGrid(); });
+    $("#varChk").addEventListener("change", e => { S.variants = e.target.checked; store.set("variants", S.variants); renderGrid(); });
+    let qt; $("#q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value; renderGrid(); }, 150); });
+    $("#quickBtn").addEventListener("click", () => toggleQuick(!S.quick));
+    $("#helpBtn").addEventListener("click", () => go("begriffe"));
+    $("#grid").addEventListener("click", e => {
+      const tile = e.target.closest(".tile"); if (!tile) return;
+      const num = tile.dataset.n;
+      if (e.target.closest(".minus")) { setCount(num, (S.owned.get(num) || 0) - 1); return; }
+      if (!e.target.closest(".pic")) return;
+      if (S.quick) setCount(num, (S.owned.get(num) || 0) + 1); else go("karte-" + num);
+    });
+    $("#ov").addEventListener("click", e => {
+      if (e.target === $("#ov") || e.target.closest("[data-close]")) { leave(); return; }
+      const nav = e.target.closest("[data-nav]");
+      if (nav) { const i = S.list.indexOf(S.current) + Number(nav.dataset.nav); if (S.list[i]) location.replace("#karte-" + S.list[i].n); return; }
+      const st = e.target.closest("[data-step]");
+      if (st && S.current) { setCount(S.current.n, (S.owned.get(S.current.n) || 0) + Number(st.dataset.step)); return; }
+    });
+    document.addEventListener("keydown", e => {
+      if ($("#ov").hidden) return;
+      if (e.key === "Escape") leave();
+      else if (S.current && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+        const i = S.list.indexOf(S.current) + (e.key === "ArrowRight" ? 1 : -1);
+        if (S.list[i]) location.replace("#karte-" + S.list[i].n);
+      }
+    });
+    window.addEventListener("hashchange", route);
+  }
+
+  async function start() {
+    bind(); renderStatus();
+    try { await loadData(); }
+    catch { $("#grid").innerHTML = `<p class="empty">Die Kartenliste konnte nicht geladen werden. Lade die Seite neu.</p>`; return; }
+    renderTabs(); renderStats(); renderGrid(); route();
+    initDb();
+  }
+  start();
+})();
+</script>
+
+</body>
+</html>
