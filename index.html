@@ -189,6 +189,52 @@ body.quickmode .tile:not(.miss) .minus { display: block; }
 .gl .j { font-family: var(--f-ja); color: var(--muted); font-size: .85rem; }
 .gl p { margin: 4px 0 0; font-size: .9rem; }
 
+/* Regel-Detektiv */
+.rulebtn { background: var(--navy); color: var(--surface); border-color: var(--navy); display: inline-flex; align-items: center; gap: 7px; }
+.rulebtn:hover { border-color: var(--accent); }
+.sheet.rules { display: flex; flex-direction: column; overflow: hidden; width: min(780px, 100%); height: min(900px, 100%); }
+.sheet.rules .sheet-bar { flex: none; }
+.rhead { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-family: var(--f-display); font-weight: 800; font-size: 1.05rem; white-space: nowrap; }
+.rhead .av { width: 30px; height: 30px; }
+.rtabs button { padding: 6px 12px; }
+.rbody { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; position: relative; padding: 16px; display: grid; gap: 14px; align-content: start; }
+.av { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); display: grid; place-items: center; }
+.msg { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+.msg .bub { min-width: 0; max-width: 64ch; background: var(--paper); border: 1px solid var(--line); border-radius: 4px 16px 16px 16px; padding: 10px 14px; }
+.msg.me { justify-content: flex-end; padding-left: 44px; }
+.msg.me .bub { background: var(--navy); color: var(--surface); border-color: var(--navy); border-radius: 16px 4px 16px 16px; }
+.bub h4 { margin: 0 0 6px; font-family: var(--f-display); font-weight: 800; font-size: 1.08rem; line-height: 1.2; text-wrap: balance; }
+.bub p { margin: 0 0 6px; }
+.bub p:last-child { margin-bottom: 0; }
+.bub .unsure { color: var(--muted); font-style: italic; }
+.rtext p { margin: 0 0 6px; max-width: 66ch; }
+.rtext p:last-child { margin-bottom: 0; }
+.rtext p.opt { padding-left: 14px; position: relative; }
+.rtext p.opt::before { content: "•"; position: absolute; left: 2px; color: var(--accent); font-weight: 800; }
+.src { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.src summary { cursor: pointer; font-weight: 700; color: var(--navy); font-size: .9rem; }
+.src .sec { margin-top: 8px; padding-left: 12px; border-left: 3px solid var(--navy); }
+.pgnote { color: var(--muted); font-size: .82rem; margin-top: 8px !important; }
+.jt { font-family: var(--f-ja); color: var(--muted); font-size: .8rem; margin: 0 0 6px; }
+.sugg { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sugg button { border: 1px solid var(--navy); color: var(--navy); background: var(--surface); border-radius: 999px; padding: 5px 12px; cursor: pointer; font-size: .88rem; text-align: left; line-height: 1.3; }
+.sugg button:hover { background: var(--kw-bg); }
+.alt { margin-top: 12px; }
+.alt > p { color: var(--muted); font-size: .85rem; margin: 0; }
+.rform { flex: none; display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--surface); }
+.rform input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--paper); font-size: 16px; }
+.rform button { border: 0; border-radius: 12px; padding: 0 18px; background: var(--accent); color: var(--accent-ink); font-weight: 700; cursor: pointer; }
+.book { display: grid; gap: 20px; }
+.book .lead { margin: 0; color: var(--muted); }
+.book h3 { margin: 0 0 8px; font-family: var(--f-display); font-weight: 800; font-size: 1.15rem; }
+.book details { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); margin-bottom: 6px; }
+.book summary { padding: 10px 12px; cursor: pointer; font-weight: 700; display: flex; gap: 10px; justify-content: space-between; align-items: baseline; }
+.book summary .pg { font-family: var(--f-mono); font-size: .76rem; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.book .sec { padding: 0 14px 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 560px) { .rbody { padding: 12px; } .msg.me { padding-left: 24px; } }
+@media (max-width: 480px) { .rhead b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+
 .toast { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--surface); padding: 9px 16px; border-radius: 10px; z-index: 30; font-size: .92rem; max-width: calc(100% - 32px); }
 
 @media (prefers-reduced-motion: reduce) { .tile .pic { transition: none; } }
@@ -216,6 +262,7 @@ body.quickmode .tile:not(.miss) .minus { display: block; }
         <button type="button" data-l="de">Deutsch</button>
         <button type="button" data-l="ja" lang="ja">日本語</button>
       </div>
+      <button class="helpbtn rulebtn" id="rulesBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Regel-Detektiv</button>
       <button class="helpbtn" id="helpBtn" type="button">Begriffe erklärt</button>
     </div>
   </header>
@@ -601,6 +648,7 @@ body.quickmode .tile:not(.miss) .minus { display: block; }
   function openCard(num) {
     const c = S.byNum.get(num); if (!c) return closeSheet();
     S.current = c;
+    $("#sheet").className = "sheet";
     const idx = S.list.indexOf(c);
     const set = S.sets.find(s => s.id === c.s);
     const vals = [["Level", c.lv], ["AP", c.ap], ["LP", c.lp]].filter(v => v[1] != null && v[1] !== "");
@@ -639,11 +687,12 @@ body.quickmode .tile:not(.miss) .minus { display: block; }
   }
   function openGlossary() {
     S.current = null;
+    $("#sheet").className = "sheet";
     $("#sheet").innerHTML = `
       <div class="sheet-bar"><span class="crumb">Begriffe</span><button class="iconbtn" type="button" data-close aria-label="Schließen">✕</button></div>
       <div class="gloss">
         <h2 id="dlgTitle">Begriffe erklärt</h2>
-        <p class="lead">So heißen die Spielwörter in unseren deutschen Kartentexten. Darunter steht jeweils das japanische Original, das auf der Karte gedruckt ist.</p>
+        <p class="lead">So heißen die Spielwörter in unseren deutschen Kartentexten. Darunter steht jeweils das japanische Original, das auf der Karte gedruckt ist. Eine Frage zu den Spielregeln? <a href="#regeln">Frag den Regel-Detektiv.</a></p>
         <div class="gl">${GLOSSARY.map(g => `<div><b>${esc(g[0]).replace(/【([^】]+)】/g, '<span class="kw">$1</span>')}</b><span class="j" lang="ja">${esc(g[1])}</span><p>${esc(g[2]).replace(/【([^】]+)】/g, '<span class="kw">$1</span>').replace(/〚([^〛]+)〛/g, '<span class="ref">$1</span>')}</p></div>`).join("")}</div>
       </div>`;
     const ov = $("#ov");
@@ -651,6 +700,256 @@ body.quickmode .tile:not(.miss) .minus { display: block; }
     $("#sheet").scrollTop = 0;
     $("#sheet [data-close]").focus({ preventScroll: true });
   }
+  // ---------- Regel-Detektiv ----------
+  // Beantwortet Regelfragen ohne KI: sucht in rules.json (aus data/regeln_de.md) und im Glossar die passendste Stelle.
+  // ENGINE-START (wird von scripts/test_rules.mjs geprüft – nichts aus der Seite verwenden)
+  function createRuleSearch(data, glossary) {
+    const STOP = new Set(("ich du er sie es wir ihr man mein meine meinen meinem meiner meins dein deine deinen deinem deiner " +
+      "der die das den dem des ein eine einen einem einer eines und oder aber wenn dann was wie wo wer wann warum wieso weshalb " +
+      "welche welcher welches welchen ist sind bin bist war waren hat habe hast haben hatte kann kannst konnen konnte darf darfst durfen " +
+      "muss musst mussen soll sollte sollen mit auf in im an am zu zum zur von vom fur bei beim aus nach uber vor so auch noch schon nur " +
+      "mal denn doch ja nein bitte eigentlich genau gibt geben gibts passiert passieren mache machen macht tun tue da hier dort sich mich dich " +
+      "mir dir uns euch wird werden wurde dieser diese dieses jetzt gerade viele viel bedeutet bedeuten heisst heissen meint etwas ganz " +
+      "sein seine seinen ihre ihren als um nicht falls frage fragen erklar erklaren erklare").split(" "));
+    const fold = s => String(s || "").toLowerCase()
+      .replace(/cut[\s-]*in/g, "cutin").replace(/(\d)\s*[x×](?![a-z])/g, "$1x ")
+      .replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss")
+      .normalize("NFKD").replace(/[̀-ͯ]/g, "")
+      .replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u")
+      .replace(/[^a-z0-9]+/g, " ").trim();
+    const SUF = ["ungen", "ung", "innen", "ern", "en", "er", "es", "em", "st", "e", "n", "s", "t"];
+    const stem = w => {
+      if (w.length <= 3 || /\d/.test(w)) return w;
+      for (const s of SUF) if (w.endsWith(s) && w.length - s.length >= 3) return w.slice(0, -s.length);
+      return w;
+    };
+    // Tippfehler-Abstand (Vertauschen zweier Buchstaben zählt als 1), bricht ab, sobald er größer als max wird
+    function dist(a, b, max) {
+      if (Math.abs(a.length - b.length) > max) return max + 1;
+      let p2 = null, p = Array.from({ length: b.length + 1 }, (_, j) => j);
+      for (let i = 1; i <= a.length; i++) {
+        const c = [i]; let low = i;
+        for (let j = 1; j <= b.length; j++) {
+          let v = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+          c[j] = v; if (v < low) low = v;
+        }
+        if (low > max) return max + 1;
+        p2 = p; p = c;
+      }
+      return p[b.length];
+    }
+    const tol = w => w.length >= 8 ? 2 : w.length >= 5 ? 1 : 0;
+    const SYN = new Map(), synWords = [];
+    for (const [key, words] of Object.entries(data.syn || {})) {
+      const canon = "#" + fold(key);
+      for (const w of [key, ...words]) {
+        const f = fold(w); if (!f || f.includes(" ")) continue;
+        SYN.set(f, canon); SYN.set(stem(f), canon); synWords.push([f, canon]);
+      }
+    }
+    const tokens = s => fold(s).split(" ").filter(w => w && !STOP.has(w)).map(w => SYN.get(w) || SYN.get(stem(w)) || stem(w));
+
+    const docs = [];
+    const words = s => new Set(fold(s).split(" ").filter(Boolean).map(stem));
+    // fields: [Text, Gewicht]; phrases: Formulierungen, mit denen eine ähnliche Frage einen Bonus bekommt
+    const add = (id, type, label, fields, phrases, ref) => {
+      const w = new Map();
+      for (const [text, weight] of fields) for (const t of tokens(text)) if ((w.get(t) || 0) < weight) w.set(t, weight);
+      docs.push({ id, type, label, ref, w, ph: phrases.map(p => ({ t: new Set(tokens(p)), r: words(p) })) });
+    };
+    data.faq.forEach((f, i) => add("f" + i, "faq", f.q, [[f.q, 3], [f.v.join(" "), 2.5], [f.k, 2.5], [f.a, 1]], [f.q, ...f.v], f));
+    data.sections.forEach(s => add("s:" + s.id, "sec", s.t, [[s.t, 3], [s.k, 2.5], [s.b, 0.8]], [s.t], s));
+    (glossary || []).forEach((g, i) => add("g" + i, "gloss", g[0].replace(/[【】]/g, ""), [[g[0], 3], [g[2], 1]], [g[0]], g));
+    const df = new Map();
+    for (const d of docs) for (const t of d.w.keys()) df.set(t, (df.get(t) || 0) + 1);
+    const vocab = [...df.keys()].filter(t => t[0] !== "#");
+    const idf = t => Math.log(1 + docs.length / (df.get(t) || 1));
+
+    function queryTokens(q) {
+      const out = [];
+      for (const w of fold(q).split(" ")) {
+        if (!w || STOP.has(w)) continue;
+        let t = SYN.get(w) || SYN.get(stem(w)) || (df.has(stem(w)) ? stem(w) : "");
+        if (!t && tol(w)) {
+          let best = (w.length >= 10 ? 2 : 1) + 1;
+          for (const [f, c] of synWords) { const d = dist(w, f, best - 1); if (d < best) { best = d; t = c; } }
+        }
+        out.push(t || stem(w));
+      }
+      return [...new Set(out)];
+    }
+    // Zu jedem Suchwort: gleiche Wörter im Regeltext, sonst ähnlich geschriebene oder zusammengesetzte
+    function expand(t) {
+      if (df.has(t)) return [[t, 1]];
+      if (t[0] === "#" || t.length < 4) return [];
+      const out = [];
+      for (const v of vocab) {
+        if (tol(t) && dist(t, v, tol(t)) <= tol(t)) out.push([v, 0.75]);
+        else if ((v.startsWith(t) && t.length >= 4) || (t.startsWith(v) && v.length >= 5)) out.push([v, 0.6]);
+      }
+      return out;
+    }
+    function search(q) {
+      const qt = queryTokens(q);
+      const ex = qt.map(expand);
+      const qw = words(q);
+      const res = [];
+      for (const d of docs) {
+        let s = 0, hit = 0;
+        for (const list of ex) {
+          let best = 0;
+          for (const [v, f] of list) { const w = d.w.get(v); if (w) best = Math.max(best, idf(v) * f * w); }
+          if (best) { s += best; hit++; }
+        }
+        if (!s) continue;
+        s *= 0.4 + 0.6 * hit / qt.length;
+        // Bonus, wenn die Frage einer hinterlegten Formulierung ähnelt (Suchwörter, dann alle Wörter)
+        let bonus = 0;
+        for (const p of d.ph) {
+          if (!p.t.size) continue;
+          const inter = ex.filter(list => list.some(([v]) => p.t.has(v))).length;
+          let same = 0; for (const x of qw) if (p.r.has(x)) same++;
+          const jac = same / (qw.size + p.r.size - same || 1);
+          bonus = Math.max(bonus, 4 * (inter / p.t.size) * (inter / qt.length) + 2 * jac);
+        }
+        res.push({ d, s: (s + bonus) * (d.type === "faq" ? 1.15 : d.type === "gloss" ? 0.85 : 1) });
+      }
+      res.sort((a, b) => b.s - a.s);
+      return { tokens: qt, results: res };
+    }
+    return { search, docs, byId: id => docs.find(d => d.id === id), fold };
+  }
+  // ENGINE-END
+
+  const RULES_PDF = "https://www.takaratomy.co.jp/products/conan-cardgame/pdf/rule/rule_manual.pdf";
+  const RULES_MIN = 6, RULES_SURE = 9;   // Mindestpunktzahl für eine Antwort / ab hier ohne „nicht ganz sicher“
+  const RD = { data: null, engine: null, secById: null, loading: null, chat: [], pending: null, tok: 0 };
+  const POPULAR = ["Wie gewinne ich?", "Wie greife ich an?", "Wer gewinnt den Kontakt?", "Was ist „Nächster Hinweis“?",
+    "Warum darf mein neuer Charakter nicht angreifen?", "Was passiert, wenn mein Deck leer ist?"];
+  const MAGNIFIER = `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="var(--moon)" stroke-width="2.6"/><path d="M15 15l6 6" stroke="var(--moon)" stroke-width="2.8" stroke-linecap="round"/></svg>`;
+
+  function loadRules() {
+    if (!RD.loading) {
+      RD.loading = fetch("rules.json").then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(data => {
+        RD.data = data;
+        RD.secById = new Map(data.sections.map(s => [s.id, s]));
+        RD.engine = createRuleSearch(data, GLOSSARY);
+      }).catch(e => { RD.loading = null; throw e; });
+    }
+    return RD.loading;
+  }
+  function ruleFmt(text) {
+    return esc(text).split("\n").map(line => {
+      const opt = line.startsWith("・");
+      const h = (opt ? line.slice(1) : line).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+        .replace(/【([^】]+)】/g, '<span class="kw">$1</span>').replace(/〚([^〛]+)〛/g, '<span class="ref">$1</span>');
+      return `<p${opt ? ' class="opt"' : ""}>${h}</p>`;
+    }).join("");
+  }
+  const docLabel = d => d.type === "faq" ? d.label : d.type === "sec" ? `Regelheft: ${d.label}` : `Begriff: ${d.label}`;
+  const docChip = d => `<button type="button" data-doc="${esc(d.id)}">${esc(docLabel(d))}</button>`;
+  const popularDocs = () => POPULAR.map(q => RD.engine.docs.find(d => d.type === "faq" && d.label === q)).filter(Boolean);
+  const secDetails = s => s ? `<details class="src"><summary>Im Regelheft nachlesen: Seite ${esc(s.p)} · ${esc(s.t)}</summary><div class="sec rtext">${ruleFmt(s.b)}</div></details>` : "";
+  function answerHTML(d, alts, unsure) {
+    let h = unsure ? `<p class="unsure">Ich bin mir nicht ganz sicher, aber das könnte passen:</p>` : "";
+    if (d.type === "faq") {
+      h += `<h4>${esc(d.ref.q)}</h4><div class="rtext">${ruleFmt(d.ref.a)}</div>${d.ref.s.map(id => secDetails(RD.secById.get(id))).join("")}`;
+    } else if (d.type === "sec") {
+      h += `<h4>${esc(d.ref.t)}</h4><div class="rtext">${ruleFmt(d.ref.b)}</div><p class="pgnote">Regelheft Seite ${esc(d.ref.p)}</p>`;
+    } else {
+      h += `<h4>${ruleFmt(d.ref[0]).slice(3, -4)}</h4><p class="jt" lang="ja">${esc(d.ref[1])}</p><div class="rtext">${ruleFmt(d.ref[2])}</div><p class="pgnote">Aus „Begriffe erklärt“</p>`;
+    }
+    if (alts.length) h += `<div class="alt"><p>Passt nicht ganz? Vielleicht meinst du:</p><div class="sugg">${alts.map(docChip).join("")}</div></div>`;
+    return h;
+  }
+  function replyFor(text) {
+    const f = RD.engine.fold(text);
+    const { tokens, results } = RD.engine.search(text);
+    if (/^(danke|merci|vielen dank|dankeschon|super danke|cool danke)\b/.test(f) && results.length === 0 || /^(danke|merci|vielen dank)$/.test(f))
+      return `<p>Gern geschehen! Frag einfach, wenn du noch etwas wissen willst.</p>`;
+    if (/^(hallo|hi|hey|hoi|gruzi|gruezi|servus|salut|guten (tag|morgen|abend))\b/.test(f) && (!tokens.length || results.length === 0 || results[0].s < RULES_MIN))
+      return `<p>Hallo! Was möchtest du über die Spielregeln wissen?</p><div class="sugg">${popularDocs().map(docChip).join("")}</div>`;
+    let card = "";
+    for (const w of f.split(" ")) {
+      const c = S.byNum.get(w.toUpperCase());
+      if (c) { card = `<p>Die Karte <a href="#karte-${esc(c.n)}">${esc(c.n)} · ${esc(c.de.name || c.ja.name)}</a> findest du im Album – dort steht ihr Text auf Deutsch.</p>`; break; }
+    }
+    if (card && (!results.length || results[0].s < RULES_MIN)) return card + `<p>Hast du eine Regelfrage zu dieser Karte? Frag einfach, zum Beispiel nach einem Wort aus ihrem Text.</p>`;
+    if (!results.length || results[0].s < RULES_MIN) {
+      return `<p>Hmm, dazu finde ich im Regelheft nichts Passendes. Versuch es mit anderen Wörtern, zum Beispiel „Aktion“, „Beweise“ oder „Deck leer“. Oder blättere oben unter „Regelheft“. Fragen zu einer bestimmten Karte? Such sie im Album – dort steht ihr Text auf Deutsch.</p><div class="sugg">${popularDocs().map(docChip).join("")}</div>`;
+    }
+    const top = results[0];
+    const shown = new Set([top.d.id, ...(top.d.type === "faq" ? top.d.ref.s.map(x => "s:" + x) : [])]);
+    const alts = [];
+    for (const r of results.slice(1)) {
+      if (alts.length >= 3 || r.s < top.s * 0.5) break;
+      if (!shown.has(r.d.id)) { alts.push(r.d); shown.add(r.d.id); }
+    }
+    return card + answerHTML(top.d, alts, top.s < RULES_SURE);
+  }
+  const msgHTML = (who, html) => who === "me"
+    ? `<div class="msg me"><div class="bub"><span class="sr">Du: </span>${html}</div></div>`
+    : `<div class="msg bot"><span class="av">${MAGNIFIER}</span><div class="bub"><span class="sr">Regel-Detektiv: </span>${html}</div></div>`;
+  function pushMsg(who, html) {
+    RD.chat.push({ who, html });
+    if (RD.chat.length > 40) RD.chat.splice(0, RD.chat.length - 40);
+    const log = $("#rbody.chat");
+    if (!log) return null;
+    log.insertAdjacentHTML("beforeend", msgHTML(who, html));
+    return log.lastElementChild;
+  }
+  function ask(text, docId) {
+    const d = docId && RD.engine.byId(docId);
+    const me = pushMsg("me", esc(text));
+    pushMsg("bot", d ? answerHTML(d, [], false) : replyFor(text));
+    const log = $("#rbody.chat");
+    if (me && log) log.scrollTop = Math.max(0, me.offsetTop - 8);
+  }
+  function renderChat() {
+    const intro = `<h4>Hallo, ich bin der Regel-Detektiv!</h4><p>Stell mir eine Frage zu den Spielregeln, zum Beispiel „Wie greife ich an?“. Ich suche dir die passende Stelle aus dem Regelheft heraus.</p><div class="sugg">${popularDocs().map(docChip).join("")}</div>`;
+    const log = $("#rbody");
+    log.classList.add("chat");
+    log.innerHTML = msgHTML("bot", intro) + RD.chat.map(m => msgHTML(m.who, m.html)).join("");
+    log.scrollTop = log.scrollHeight;
+    if (RD.pending) { const id = RD.pending; RD.pending = null; const d = RD.engine.byId(id); if (d) ask(docLabel(d), id); }
+  }
+  function renderBook() {
+    const D = RD.data;
+    $("#rbody").innerHTML = `<div class="book">
+      <p class="lead">Die offiziellen Spielregeln, auf Deutsch erklärt. Tippe auf ein Thema zum Aufklappen.</p>
+      ${D.chapters.map((ch, i) => `<section><h3>${esc(ch)}</h3>${D.sections.filter(s => s.ch === i).map(s => `
+        <details><summary><span>${esc(s.t)}</span><span class="pg">S. ${esc(s.p)}</span></summary>
+          <div class="sec"><p class="jt" lang="ja">${esc(s.j)}</p><div class="rtext">${ruleFmt(s.b)}</div></div></details>`).join("")}</section>`).join("")}
+      <section><h3>Häufige Fragen</h3><div class="sugg">${RD.engine.docs.filter(d => d.type === "faq").map(docChip).join("")}</div></section>
+      <p class="foot">Quelle: offizielle Regelanleitung von Takara Tomy (Japanisch, ${esc(D.version)}), <a href="${RULES_PDF}" target="_blank" rel="noopener">PDF öffnen</a>. Die Seitenzahlen gehören zu diesem Heft. Unsere deutsche Fassung ist eine Fan-Übersetzung; im Zweifel gilt das Original.</p>
+    </div>`;
+  }
+  async function openRules(view) {
+    S.current = null;
+    const tok = ++RD.tok;
+    const sheet = $("#sheet");
+    sheet.className = "sheet rules";
+    sheet.innerHTML = `
+      <div class="sheet-bar">
+        <span class="rhead"><span class="av">${MAGNIFIER}</span><b id="dlgTitle">Regel-Detektiv</b></span>
+        <span class="seg rtabs" role="group" aria-label="Ansicht">
+          <button type="button" data-rview="chat" aria-pressed="${view === "chat"}">Fragen</button>
+          <button type="button" data-rview="book" aria-pressed="${view === "book"}">Regelheft</button></span>
+        <button class="iconbtn" type="button" data-close aria-label="Schließen">✕</button>
+      </div>
+      <div class="rbody" id="rbody"${view === "chat" ? ' role="log"' : ""}><p class="pending">Das Regelheft wird geladen …</p></div>
+      ${view === "chat" ? `<form class="rform" id="rform" autocomplete="off"><input id="rq" type="text" enterkeyhint="send" maxlength="200" placeholder="Deine Regelfrage …" aria-label="Deine Regelfrage"><button type="submit">Fragen</button></form>` : ""}`;
+    const ov = $("#ov");
+    if (ov.hidden) { ov.hidden = false; document.documentElement.style.overflow = "hidden"; }
+    try { await loadRules(); }
+    catch { if (tok === RD.tok) $("#rbody").innerHTML = `<p class="pending">Das Regelheft konnte nicht geladen werden. Versuch es später noch einmal.</p>`; return; }
+    if (tok !== RD.tok || !sheet.classList.contains("rules")) return;
+    if (view === "chat") renderChat(); else renderBook();
+    if (view === "chat" && matchMedia("(pointer: fine)").matches) $("#rq").focus({ preventScroll: true });
+    else $("#sheet [data-close]").focus({ preventScroll: true });
+  }
+
   function closeSheet() {
     const back = S.current && S.tiles.get(S.current.n);
     S.current = null;
@@ -661,6 +960,7 @@ body.quickmode .tile:not(.miss) .minus { display: block; }
     const h = decodeURIComponent(location.hash.slice(1));
     if (h.startsWith("karte-")) openCard(h.slice(6));
     else if (h === "begriffe") openGlossary();
+    else if (h === "regeln" || h === "regelheft") openRules(h === "regelheft" ? "book" : "chat");
     else if (!$("#ov").hidden) closeSheet();
   }
   const go = h => { if (location.hash.slice(1) === h) route(); else location.hash = h; };
@@ -700,6 +1000,16 @@ body.quickmode .tile:not(.miss) .minus { display: block; }
     let qt; $("#q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value; renderGrid(); }, 150); });
     $("#quickBtn").addEventListener("click", () => toggleQuick(!S.quick));
     $("#helpBtn").addEventListener("click", () => go("begriffe"));
+    $("#rulesBtn").addEventListener("click", () => go("regeln"));
+    $("#ov").addEventListener("submit", e => {
+      if (e.target.id !== "rform") return;
+      e.preventDefault();
+      const inp = $("#rq"), q = inp.value.trim();
+      if (!q || !RD.engine) return;
+      inp.value = "";
+      if (!matchMedia("(pointer: fine)").matches) inp.blur();
+      ask(q);
+    });
     $("#grid").addEventListener("click", e => {
       const tile = e.target.closest(".tile"); if (!tile) return;
       const num = tile.dataset.n;
@@ -713,6 +1023,13 @@ body.quickmode .tile:not(.miss) .minus { display: block; }
       if (nav) { const i = S.list.indexOf(S.current) + Number(nav.dataset.nav); if (S.list[i]) location.replace("#karte-" + S.list[i].n); return; }
       const st = e.target.closest("[data-step]");
       if (st && S.current) { setCount(S.current.n, (S.owned.get(S.current.n) || 0) + Number(st.dataset.step)); return; }
+      const rv = e.target.closest("[data-rview]");
+      if (rv) { if (rv.getAttribute("aria-pressed") !== "true") location.replace(rv.dataset.rview === "book" ? "#regelheft" : "#regeln"); return; }
+      const doc = e.target.closest("[data-doc]");
+      if (doc && RD.engine) {
+        if ($("#rbody.chat")) { const d = RD.engine.byId(doc.dataset.doc); if (d) ask(docLabel(d), d.id); }
+        else { RD.pending = doc.dataset.doc; location.replace("#regeln"); }
+      }
     });
     document.addEventListener("keydown", e => {
       if ($("#ov").hidden) return;
